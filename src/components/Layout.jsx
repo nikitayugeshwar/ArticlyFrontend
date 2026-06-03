@@ -21,6 +21,9 @@ export default function Layout() {
           <NavLink to="/about" className={navClass}>
             About
           </NavLink>
+          <NavLink to="/contact" className={navClass}>
+            Contact
+          </NavLink>
           <Link to="/write" className="btn primary">
             + Write article
           </Link>
