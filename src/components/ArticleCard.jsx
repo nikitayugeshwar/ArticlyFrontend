@@ -1,5 +1,7 @@
-// Compact preview of an article in the list view.
-export default function ArticleCard({ article, onOpen }) {
+import { Link } from "react-router-dom";
+
+// Compact preview of an article in the list view. Links to the full article.
+export default function ArticleCard({ article }) {
   const date = new Date(article.createdAt).toLocaleDateString(undefined, {
     year: "numeric",
     month: "short",
@@ -13,13 +15,13 @@ export default function ArticleCard({ article, onOpen }) {
       : article.content;
 
   return (
-    <article className="card article-card" onClick={() => onOpen(article._id)}>
+    <Link to={`/article/${article._id}`} className="card article-card">
       <span className="badge">{article.category}</span>
       <h3>{article.title}</h3>
       <p className="preview">{preview}</p>
       <p className="meta">
         By {article.author} · {date}
       </p>
-    </article>
+    </Link>
   );
 }
